@@ -30,4 +30,4 @@ Every entry of the "past launches"-category has a built in link that leads the u
 
 -	Much of the code and file structure was inspired from examples out of the uDemy online course 'Modern React with Redux' by Stephen Grider, with a few differences.
 
--	Redux and get-requests where imlemented to the project prior to any knowledge of Redux-thunk, of which would have helped simplify the process and reduced the amount of code.
+-	Redux and get-requests where imlemented to the project prior to any knowledge of Redux-thunk or other middleware, of which would have helped simplify the process and reduced the amount of code.
