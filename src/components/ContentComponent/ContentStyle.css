@@ -1,0 +1,12 @@
+td, th {
+    padding-left: 0 !important;
+}
+
+tr:hover {
+    background-color: rgba(0, 82, 136, 0.25) !important;
+    cursor: pointer;
+}
+
+.badge {
+    padding-left: 11px !important;
+}

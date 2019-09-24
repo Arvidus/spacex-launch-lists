@@ -1,0 +1,8 @@
+input {
+    height: 50px;
+    width: auto;
+}
+
+input:focus, select, textarea {
+    color: #005288;
+}
