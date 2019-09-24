@@ -14,7 +14,7 @@ Every entery of the "past launches"-category has a built in link that leads the 
 
 -- **How to use** --
 
--   Run `npm start` in directory from command prompt or development environment terminal.
+-   Run `npm start` in directory from command prompt or IDE terminal.
 
 -	An interactive table will be rendered. Past launches are shown first by default.
 
