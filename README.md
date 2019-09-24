@@ -29,3 +29,5 @@ Every entry of the "past launches"-category has a built in link that leads the u
 -	This application was developed using JavaScript-based front end framework ReactJS along with JavaScript library Redux. Front end library Semantic UI was used to create an effective UI format for the application. HTTP-client Axios was used to help implementing the SpaceX API.
 
 -	Much of the code and file structure was inspired from examples out of the uDemy online course 'Modern React with Redux' by Stephen Grider, with a few differences.
+
+-	Redux and get-requests where imlemented to the project prior to any knowledge of Redux-thunk, of which would have helped simplify the process and reduced the amount of code.
