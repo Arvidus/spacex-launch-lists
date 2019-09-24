@@ -1,2 +1,0 @@
-# dynamo-space-x
-
