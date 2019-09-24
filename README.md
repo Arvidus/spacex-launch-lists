@@ -10,7 +10,7 @@ Every entery of the "past launches"-category has a built in link that leads the 
 
 -- **Install** --
 
--   Run `npm install` in directory from command prompt or development environment terminal
+-   Run `npm install` in directory from command prompt or IDE terminal.
 
 -- **How to use** --
 
