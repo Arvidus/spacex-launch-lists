@@ -23,6 +23,6 @@ const Switch = ({ isOn, handleToggle, periodValue, textStyle }) => {
             </label>
         </div>
     );
-}
+};
 
 export default Switch;

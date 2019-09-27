@@ -14,14 +14,14 @@ class Content extends React.Component {
         let response =
             await axios.get("https://api.spacexdata.com/v3/launches/past",
                 { headers: { 'Content-Type': 'application/json' } }
-            )
+            );
         await this.props.getPastLaunches(response.data);
         await this.props.selectLaunches(response.data);
 
         response =
             await axios.get("https://api.spacexdata.com/v3/launches/upcoming",
                 { headers: { 'Content-Type': 'application/json' } }
-            )
+            );
         await this.props.getFutureLaunches(response.data);
     }
 
@@ -34,7 +34,7 @@ class Content extends React.Component {
         if (link !== null) {
             window.open(link, "_blank");
         }
-    }
+    };
 
     renderLaunches() {
         return this.props.selectedLaunches
@@ -51,7 +51,7 @@ class Content extends React.Component {
                 return (
                     <tr key={launch.flight_number} onClick={() => this.handleRowClick(launch.links.wikipedia)}>
                         <td className="badge">
-                            <img style={{ maxHeight: "100px", width: "auto" }} src={launch.links.mission_patch_small} />
+                            <img alt="Mission Badge" style={{ maxHeight: "100px", width: "auto" }} src={launch.links.mission_patch_small} />
                         </td>
                         <td>
                             <h3>{launch.mission_name}</h3>
@@ -81,7 +81,7 @@ class Content extends React.Component {
             <div className="ui column eight wide">
                 <table className="ui striped table stackable">
                     <thead>
-                        <th></th>
+                        <th> </th>
                         <th>Mission Name</th>
                         <th>Launch Site</th>
                         <th>Launch Date</th>
@@ -105,7 +105,7 @@ const mapStateToProps = (state) => {
         selectedLaunches: state.selectedLaunches,
         searchValue: state.searchValue
     }
-}
+};
 
 export default connect(mapStateToProps, {
     getPastLaunches,

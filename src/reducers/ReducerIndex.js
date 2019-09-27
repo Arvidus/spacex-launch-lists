@@ -15,7 +15,7 @@ const selectedLaunchesReducer = (selectedLaunches = [], action) => {
         selectedLaunches = action.payload;
     }
         return selectedLaunches
-}
+};
 
 const searchValueReducer = (searchValue = "", action) => {
     if (action.type === 'INPUT_CHANGE'){
@@ -23,7 +23,7 @@ const searchValueReducer = (searchValue = "", action) => {
     }
 
     return searchValue
-}
+};
 
 export default combineReducers({
     launches: launchReducer,

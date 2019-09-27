@@ -33,7 +33,7 @@ const NavBar = (props) => {
     return (
         <div className="ui menu stackable container">
             <div className="logo header">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/SpaceX-Logo.svg/500px-SpaceX-Logo.svg.png" />
+                <img alt="SpaceX Logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/SpaceX-Logo.svg/500px-SpaceX-Logo.svg.png" />
             </div>
             <SearchInput/>
             <div style={{margin: 0}} className="header item right switchDiv">
@@ -46,7 +46,7 @@ const NavBar = (props) => {
             </div>
         </div>
     );
-}
+};
 
 const mapStateToProps = (state) => {
 
@@ -56,7 +56,7 @@ const mapStateToProps = (state) => {
         launches: state.launches,
         selectedLaunches: state.selectedLaunches
     }
-}
+};
 
 export default connect(mapStateToProps, {
     selectLaunches
