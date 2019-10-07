@@ -1,25 +1,23 @@
 import React from 'react';
 import { connect } from 'react-redux';
 
-import axios from 'axios';
+import spaceX from "../../api/spaceX";
 
 import { getPastLaunches, getFutureLaunches, selectLaunches } from '../../actions/ActionIndex';
 
 import './ContentStyle.css';
 
 class Content extends React.Component {
-
-
     async getData() {
         let response =
-            await axios.get("https://api.spacexdata.com/v3/launches/past",
+            await spaceX.get("v3/launches/past",
                 { headers: { 'Content-Type': 'application/json' } }
             );
         await this.props.getPastLaunches(response.data);
         await this.props.selectLaunches(response.data);
 
         response =
-            await axios.get("https://api.spacexdata.com/v3/launches/upcoming",
+            await spaceX.get("v3/launches/upcoming",
                 { headers: { 'Content-Type': 'application/json' } }
             );
         await this.props.getFutureLaunches(response.data);
@@ -49,9 +47,9 @@ class Content extends React.Component {
                 || launch.rocket.rocket_name.toLowerCase().includes(this.props.searchValue.toLowerCase()))
             .map((launch) => {
                 return (
-                    <tr key={launch.flight_number} onClick={() => this.handleRowClick(launch.links.wikipedia)}>
+                    <tr className={launch.links.wikipedia ? "clickable" : ""} key={launch.flight_number} onClick={launch.links.wikipedia ? () => this.handleRowClick(launch.links.wikipedia) : ""}>
                         <td className="badge">
-                            <img alt="Mission Badge" style={{ maxHeight: "100px", width: "auto" }} src={launch.links.mission_patch_small} />
+                            {launch.links.mission_patch_small ? <img alt="Mission Badge" style={{ maxHeight: "100px", width: "auto" }} src={launch.links.mission_patch_small} /> : ""}
                         </td>
                         <td>
                             <h3>{launch.mission_name}</h3>

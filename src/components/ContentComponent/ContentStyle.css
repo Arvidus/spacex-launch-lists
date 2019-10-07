@@ -2,7 +2,7 @@ td, th {
     padding-left: 0 !important;
 }
 
-tr:hover {
+.clickable:hover {
     background-color: rgba(0, 82, 136, 0.25) !important;
     cursor: pointer;
 }

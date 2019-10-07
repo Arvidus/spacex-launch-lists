@@ -1,6 +1,6 @@
 input {
     height: 50px;
-    width: auto;
+    width: 100%;
 }
 
 input:focus, select, textarea {
