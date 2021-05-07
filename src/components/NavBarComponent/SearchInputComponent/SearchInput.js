@@ -1,7 +1,7 @@
 import React from 'react';
 import { connect } from 'react-redux';
 
-import {inputChange} from '../../../actions/ActionIndex';
+import {inputChange} from '../../../redux/actions/ActionIndex';
 
 import './SearchInputStyle.css';
 

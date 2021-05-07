@@ -42,6 +42,7 @@
 .periodName {
     position: absolute !important;
     cursor: pointer;
+    margin: 0;
 }
 
 .switchDiv {

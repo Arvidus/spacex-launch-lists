@@ -1,9 +1,9 @@
 import React from 'react';
-import { connect } from 'react-redux';
+import {connect} from 'react-redux';
 
 import spaceX from "../../api/spaceX";
 
-import { getPastLaunches, getFutureLaunches, selectLaunches } from '../../actions/ActionIndex';
+import {getFutureLaunches, getPastLaunches, selectLaunches} from '../../redux/actions/ActionIndex';
 
 import './ContentStyle.css';
 
@@ -11,18 +11,17 @@ class Content extends React.Component {
     async getData() {
         let response =
             await spaceX.get("v3/launches/past",
-                { headers: { 'Content-Type': 'application/json' } }
+                {headers: {'Content-Type': 'application/json'}}
             );
         await this.props.getPastLaunches(response.data);
         await this.props.selectLaunches(response.data);
 
         response =
             await spaceX.get("v3/launches/upcoming",
-                { headers: { 'Content-Type': 'application/json' } }
+                {headers: {'Content-Type': 'application/json'}}
             );
         await this.props.getFutureLaunches(response.data);
     }
-
 
     componentDidMount() {
         this.getData();
@@ -35,6 +34,7 @@ class Content extends React.Component {
     };
 
     renderLaunches() {
+        console.log(this.props.selectLaunches);
         return this.props.selectedLaunches
             .filter(launch => this.props.searchValue === ''
                 || launch.mission_name.toLowerCase().includes(this.props.searchValue.toLowerCase())
@@ -47,9 +47,12 @@ class Content extends React.Component {
                 || launch.rocket.rocket_name.toLowerCase().includes(this.props.searchValue.toLowerCase()))
             .map((launch) => {
                 return (
-                    <tr className={launch.links.wikipedia ? "clickable" : ""} key={launch.flight_number} onClick={launch.links.wikipedia ? () => this.handleRowClick(launch.links.wikipedia) : ""}>
+                    <tr className={launch.links.wikipedia ? "clickable" : ""} key={launch.mission_name}
+                        onClick={launch.links.wikipedia ? () => this.handleRowClick(launch.links.wikipedia) : ""}>
                         <td className="badge">
-                            {launch.links.mission_patch_small ? <img alt="Mission Badge" style={{ maxHeight: "100px", width: "auto" }} src={launch.links.mission_patch_small} /> : ""}
+                            {launch.links.mission_patch_small ?
+                                <img alt="Mission Badge" style={{maxHeight: "100px", width: "auto"}}
+                                     src={launch.links.mission_patch_small}/> : ""}
                         </td>
                         <td>
                             <h3>{launch.mission_name}</h3>
@@ -79,14 +82,16 @@ class Content extends React.Component {
             <div className="ui column eight wide">
                 <table className="ui striped table stackable">
                     <thead>
-                        <th> </th>
+                    <tr>
+                        <th id={"missionBadge"}>Mission Badge</th>
                         <th>Mission Name</th>
                         <th>Launch Site</th>
                         <th>Launch Date</th>
                         <th>Rocket Name</th>
+                    </tr>
                     </thead>
                     <tbody>
-                        {this.renderLaunches()}
+                    {this.renderLaunches()}
                     </tbody>
                 </table>
             </div>

@@ -14,6 +14,7 @@ export const getFutureLaunches = (futureLaunches) => {
 };
 
 export const selectLaunches = (launches) => {
+    console.log(launches);
     return {
         type: 'SELECT_LAUNCHES',
         payload: launches

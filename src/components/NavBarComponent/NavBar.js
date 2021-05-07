@@ -4,7 +4,7 @@ import { connect } from 'react-redux';
 import SearchInput from './SearchInputComponent/SearchInput';
 import Switch from './SwitchComponent/Switch';
 
-import { selectLaunches } from '../../actions/ActionIndex';
+import { selectLaunches } from '../../redux/actions/ActionIndex';
 
 import './NavBarStyle.css';
 
