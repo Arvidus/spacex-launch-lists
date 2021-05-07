@@ -8,6 +8,7 @@ td, th {
 }
 
 .badge {
+    height: 127px;
     padding-left: 11px !important;
 }
 

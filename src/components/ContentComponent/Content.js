@@ -45,7 +45,7 @@ class Content extends React.Component {
                 }).format(launch.launch_date_unix * 1000).includes(this.props.searchValue)
                 || launch.launch_site.site_name.toLowerCase().includes(this.props.searchValue.toLowerCase())
                 || launch.rocket.rocket_name.toLowerCase().includes(this.props.searchValue.toLowerCase()))
-            .map((launch) => {
+            .slice(0).reverse().map((launch) => {
                 return (
                     <tr className={launch.links.wikipedia ? "clickable" : ""} key={launch.mission_name}
                         onClick={launch.links.wikipedia ? () => this.handleRowClick(launch.links.wikipedia) : ""}>
