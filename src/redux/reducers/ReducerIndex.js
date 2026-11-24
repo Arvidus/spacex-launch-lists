@@ -2,11 +2,11 @@ import { combineReducers } from 'redux';
 
 const launchReducer = (launches = {}, action) => {
     if (action.type === 'GET_PAST_LAUNCHES') {
-        launches.pastLaunches = action.payload;
+        return { ...launches, pastLaunches: action.payload };
     } else if (action.type === 'GET_FUTURE_LAUNCHES') {
-        launches.futureLaunches = action.payload;
+        return { ...launches, futureLaunches: action.payload };
     }
-    
+
     return launches
 };
 

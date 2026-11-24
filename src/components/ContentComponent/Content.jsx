@@ -48,7 +48,7 @@ class Content extends React.Component {
             .slice(0).reverse().map((launch) => {
                 return (
                     <tr className={launch.links.wikipedia ? "clickable" : ""} key={launch.mission_name}
-                        onClick={launch.links.wikipedia ? () => this.handleRowClick(launch.links.wikipedia) : ""}>
+                        onClick={launch.links.wikipedia ? () => this.handleRowClick(launch.links.wikipedia) : undefined}>
                         <td className="badge">
                             {launch.links.mission_patch_small ?
                                 <img alt="Mission Badge" style={{maxHeight: "100px", width: "auto"}}

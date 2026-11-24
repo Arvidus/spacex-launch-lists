@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { connect } from 'react-redux';
 
 import SearchInput from './SearchInputComponent/SearchInput';
@@ -23,12 +23,15 @@ const NavBar = (props) => {
             color: '#fff',
             left: '15%'
         };
-        props.selectLaunches(props.launches.futureLaunches);
-    } else {
-        if (props.launches.pastLaunches){
-            props.selectLaunches(props.launches.pastLaunches);
-        }
     }
+
+    const { selectLaunches, launches } = props;
+    useEffect(() => {
+        const selected = period ? launches.futureLaunches : launches.pastLaunches;
+        if (selected) {
+            selectLaunches(selected);
+        }
+    }, [period, launches, selectLaunches]);
 
     return (
         <div className="ui menu stackable container">
