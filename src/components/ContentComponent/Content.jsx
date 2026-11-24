@@ -1,26 +1,49 @@
 import React from 'react';
 import {connect} from 'react-redux';
 
-import spaceX from "../../api/spaceX";
+import {fetchPastLaunches, fetchUpcomingLaunches} from "../../api/spaceX";
 
 import {getFutureLaunches, getPastLaunches, selectLaunches} from '../../redux/actions/ActionIndex';
 
 import './ContentStyle.css';
 
-class Content extends React.Component {
-    async getData() {
-        let response =
-            await spaceX.get("v3/launches/past",
-                {headers: {'Content-Type': 'application/json'}}
-            );
-        await this.props.getPastLaunches(response.data);
-        await this.props.selectLaunches(response.data);
+const dateFormat = new Intl.DateTimeFormat('en-GB', {
+    year: 'numeric',
+    month: 'numeric',
+    day: 'numeric'
+});
 
-        response =
-            await spaceX.get("v3/launches/upcoming",
-                {headers: {'Content-Type': 'application/json'}}
-            );
-        await this.props.getFutureLaunches(response.data);
+const formatDate = (isoDate) => isoDate ? dateFormat.format(new Date(isoDate)) : '';
+
+class Content extends React.Component {
+    state = {loading: true, error: null};
+
+    async getData() {
+        try {
+            const [past, upcoming] = await Promise.all([
+                fetchPastLaunches(),
+                fetchUpcomingLaunches()
+            ]);
+            this.props.getPastLaunches(past);
+            this.props.selectLaunches(past);
+            this.props.getFutureLaunches(upcoming);
+            this.setState({loading: false, error: null});
+        } catch (err) {
+            console.error("Failed to fetch SpaceX launches:", err);
+            const status = err.response?.status;
+            const reason = status === 429
+                ? "The Launch Library API rate limit was reached — please try again in a few minutes."
+                : `The Launch Library API could not be reached${status ? ` (HTTP ${status})` : ""} — please try again later.`;
+            this.setState({loading: false, error: `Could not load launch data. ${reason}`});
+        }
+    }
+
+    renderStatusRow(message) {
+        return (
+            <tr>
+                <td colSpan={5} style={{textAlign: "center"}}>{message}</td>
+            </tr>
+        );
     }
 
     componentDidMount() {
@@ -28,47 +51,39 @@ class Content extends React.Component {
     }
 
     handleRowClick = (link) => {
-        if (link !== null) {
-            window.open(link, "_blank");
+        if (link) {
+            window.open(link, "_blank", "noopener");
         }
     };
 
     renderLaunches() {
-        console.log(this.props.selectLaunches);
+        const search = this.props.searchValue.toLowerCase();
         return this.props.selectedLaunches
-            .filter(launch => this.props.searchValue === ''
-                || launch.mission_name.toLowerCase().includes(this.props.searchValue.toLowerCase())
-                || new Intl.DateTimeFormat('en-GB', {
-                    year: 'numeric',
-                    month: 'numeric',
-                    day: 'numeric'
-                }).format(launch.launch_date_unix * 1000).includes(this.props.searchValue)
-                || launch.launch_site.site_name.toLowerCase().includes(this.props.searchValue.toLowerCase())
-                || launch.rocket.rocket_name.toLowerCase().includes(this.props.searchValue.toLowerCase()))
-            .slice(0).reverse().map((launch) => {
+            .filter(launch => search === ''
+                || launch.missionName.toLowerCase().includes(search)
+                || formatDate(launch.launchDate).includes(search)
+                || launch.launchSite.toLowerCase().includes(search)
+                || launch.rocketName.toLowerCase().includes(search))
+            .map((launch) => {
                 return (
-                    <tr className={launch.links.wikipedia ? "clickable" : ""} key={launch.mission_name}
-                        onClick={launch.links.wikipedia ? () => this.handleRowClick(launch.links.wikipedia) : undefined}>
+                    <tr className={launch.link ? "clickable" : ""} key={launch.id}
+                        onClick={launch.link ? () => this.handleRowClick(launch.link) : undefined}>
                         <td className="badge">
-                            {launch.links.mission_patch_small ?
+                            {launch.missionPatch ?
                                 <img alt="Mission Badge" style={{maxHeight: "100px", width: "auto"}}
-                                     src={launch.links.mission_patch_small}/> : ""}
+                                     src={launch.missionPatch}/> : ""}
                         </td>
                         <td>
-                            <h3>{launch.mission_name}</h3>
+                            <h3>{launch.missionName}</h3>
                         </td>
                         <td>
-                            {launch.launch_site.site_name}
+                            {launch.launchSite}
                         </td>
                         <td>
-                            {new Intl.DateTimeFormat('en-GB', {
-                                year: 'numeric',
-                                month: 'numeric',
-                                day: 'numeric'
-                            }).format(launch.launch_date_unix * 1000)}
+                            {formatDate(launch.launchDate)}
                         </td>
                         <td>
-                            {launch.rocket.rocket_name}
+                            {launch.rocketName}
                         </td>
                     </tr>
                 );
@@ -91,7 +106,11 @@ class Content extends React.Component {
                     </tr>
                     </thead>
                     <tbody>
-                    {this.renderLaunches()}
+                    {this.state.error
+                        ? this.renderStatusRow(this.state.error)
+                        : this.state.loading
+                            ? this.renderStatusRow("Loading launches…")
+                            : this.renderLaunches()}
                     </tbody>
                 </table>
             </div>
